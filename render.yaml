@@ -1,0 +1,13 @@
+# Render Blueprint — auto-configures the Perez Digital Meta backend.
+# In Render: New -> Blueprint -> connect the repo containing these files.
+# Render reads this file, sets everything up, and asks you for your token.
+services:
+  - type: web
+    name: perez-meta
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn meta_proxy:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: META_ACCESS_TOKEN
+        sync: false   # Render will prompt you to paste this (kept out of GitHub)
