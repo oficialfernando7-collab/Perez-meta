@@ -1,0 +1,17 @@
+name: Send due follow-up emails
+
+on:
+  schedule:
+    - cron: "0 * * * *" # every hour
+  workflow_dispatch: {}
+
+jobs:
+  run-followups:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the follow-up endpoint
+        run: |
+          curl -sf -X POST "${BACKEND_URL}/email/run-followups?key=${DASHBOARD_API_KEY}"
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+          DASHBOARD_API_KEY: ${{ secrets.DASHBOARD_API_KEY }}

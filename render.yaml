@@ -1,13 +1,50 @@
-# Render Blueprint — auto-configures the Perez Digital Meta backend.
+# Render Blueprint — auto-configures the Perez Digital AI agency backend.
 # In Render: New -> Blueprint -> connect the repo containing these files.
-# Render reads this file, sets everything up, and asks you for your token.
+# Render reads this file, sets everything up, and prompts you for the
+# secrets marked "sync: false" below.
+#
+# NOTE ON THE DATABASE: by default this app stores leads/calls/quotes/etc
+# in a local SQLite file. On Render's free plan the filesystem is wiped on
+# every deploy/restart, so that data won't persist. For anything you need
+# to keep, create a free Render Postgres database and set DATABASE_URL to
+# its connection string (also add `psycopg2-binary` to requirements.txt).
 services:
   - type: web
-    name: perez-meta
+    name: perez-agency-backend
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn meta_proxy:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
-      - key: META_ACCESS_TOKEN
-        sync: false   # Render will prompt you to paste this (kept out of GitHub)
+      - key: DASHBOARD_API_KEY
+        sync: false # shared secret your dashboard sends as ?key= or X-Api-Key
+      - key: CALLS_WEBHOOK_SECRET
+        sync: false # shared secret your AI calling platform sends to /calls/webhook
+      - key: DATABASE_URL
+        sync: false # optional: Postgres connection string (see note above)
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_FROM_NAME
+        sync: false
+      - key: COMPANY_NAME
+        sync: false
+      - key: COMPANY_EMAIL
+        sync: false
+      - key: COMPANY_PHONE
+        sync: false
+      - key: COMPANY_WEBSITE
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false # optional: enables AI call summaries + AI-drafted quotes
+      - key: NETLIFY_TOKEN
+        sync: false # optional: only needed for the /intake endpoints
+      - key: NETLIFY_SITE_ID
+        sync: false
