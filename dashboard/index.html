@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perez Digital — Agency Dashboard</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">Perez Digital</div>
+    <nav>
+      <a href="#overview" class="nav-link" data-view="overview">Overview</a>
+      <a href="#leads" class="nav-link" data-view="leads">Leads</a>
+      <a href="#calls" class="nav-link" data-view="calls">Calls</a>
+      <a href="#quotes" class="nav-link" data-view="quotes">Quotes &amp; Proposals</a>
+      <a href="#money" class="nav-link" data-view="money">Money</a>
+      <a href="#settings" class="nav-link" data-view="settings">Settings</a>
+    </nav>
+    <div class="connection">
+      <span id="connection-dot" class="dot dot-off"></span>
+      <span id="connection-label">Not configured</span>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section id="view-overview" class="view">
+      <header class="view-header">
+        <h1>Overview</h1>
+        <div class="header-actions">
+          <input type="date" id="overview-start" aria-label="Start date">
+          <input type="date" id="overview-end" aria-label="End date">
+          <button id="overview-filter-btn" class="btn">Apply</button>
+        </div>
+      </header>
+      <div id="overview-cards" class="cards"></div>
+      <div class="panel">
+        <h2>Expenses by category</h2>
+        <table>
+          <thead><tr><th>Category</th><th>Amount</th></tr></thead>
+          <tbody id="overview-categories"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-leads" class="view hidden">
+      <header class="view-header">
+        <h1>Leads</h1>
+        <div class="header-actions">
+          <select id="leads-status-filter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="new">new</option>
+            <option value="contacted">contacted</option>
+            <option value="hot">hot</option>
+            <option value="quoted">quoted</option>
+            <option value="won">won</option>
+            <option value="lost">lost</option>
+          </select>
+          <button id="new-lead-btn" class="btn btn-primary">+ New Lead</button>
+        </div>
+      </header>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Source</th><th>Status</th><th>Added</th></tr></thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-calls" class="view hidden">
+      <header class="view-header">
+        <h1>Calls</h1>
+        <div class="header-actions">
+          <button id="new-call-btn" class="btn btn-primary">+ Log Call</button>
+        </div>
+      </header>
+      <div class="panel">
+        <table>
+          <thead><tr><th>When</th><th>Lead</th><th>Phone</th><th>Provider</th><th>Outcome</th><th>Sentiment</th><th>Duration</th><th></th></tr></thead>
+          <tbody id="calls-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-quotes" class="view hidden">
+      <header class="view-header">
+        <h1>Quotes &amp; Proposals</h1>
+        <div class="header-actions">
+          <button id="new-quote-btn" class="btn btn-primary">+ New Quote</button>
+        </div>
+      </header>
+      <div class="panel">
+        <table>
+          <thead><tr><th>#</th><th>Lead</th><th>Type</th><th>Title</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="quotes-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-money" class="view hidden">
+      <header class="view-header">
+        <h1>Money</h1>
+        <div class="header-actions">
+          <button id="run-followups-btn" class="btn">Run Follow-ups Now</button>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Expenses</h2>
+          <button id="new-expense-btn" class="btn btn-small">+ Add Expense</button>
+        </div>
+        <table>
+          <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead>
+          <tbody id="expenses-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Revenue</h2>
+          <button id="new-revenue-btn" class="btn btn-small">+ Add Revenue</button>
+        </div>
+        <table>
+          <thead><tr><th>Date</th><th>Description</th><th>Lead</th><th>Amount</th></tr></thead>
+          <tbody id="revenue-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Service catalog</h2>
+          <button id="new-catalog-btn" class="btn btn-small">+ Add Item</button>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Description</th><th>Price</th><th>Unit</th><th></th></tr></thead>
+          <tbody id="catalog-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view hidden">
+      <header class="view-header">
+        <h1>Settings</h1>
+      </header>
+      <div class="panel">
+        <form id="settings-form">
+          <label>Backend URL
+            <input id="settings-backend-url" placeholder="https://your-backend.onrender.com" required>
+          </label>
+          <label>API Key
+            <input id="settings-api-key" placeholder="matches DASHBOARD_API_KEY on the backend" autocomplete="off">
+          </label>
+          <p class="hint">Stored only in this browser (localStorage) — never sent anywhere except your backend.</p>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

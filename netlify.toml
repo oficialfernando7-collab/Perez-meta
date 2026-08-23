@@ -1,0 +1,4 @@
+# Deploys the dashboard/ folder as a static site on Netlify.
+# The FastAPI backend (app/) deploys separately, e.g. via render.yaml on Render.
+[build]
+  publish = "dashboard"

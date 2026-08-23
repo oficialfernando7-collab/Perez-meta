@@ -114,8 +114,33 @@ All dashboard-facing endpoints accept the key as `?key=...` or an `X-Api-Key`
 header. Set `quote.kind` to `"proposal"` instead of `"quote"` to use the
 proposal PDF layout and email copy.
 
-## 7. What's not included
+## 7. The dashboard
 
-This is an API only — there's no dashboard UI in this repo. Point a
-dashboard (or the interactive `/docs` page) at these endpoints, or ask to
-have one built here.
+`dashboard/` is a static, dependency-free HTML/CSS/JS app (no build step)
+that drives everything above: Overview (profit/margin/win-rate), Leads,
+Calls (with transcript/summary viewer), Quotes & Proposals (line-item
+builder, AI-draft, PDF, send, accept), and Money (expenses, revenue,
+service catalog, a manual "run follow-ups now" button).
+
+**Run it locally:**
+
+```
+cd dashboard
+python3 -m http.server 8080
+```
+
+Open `http://localhost:8080`, go to **Settings**, and enter your backend's
+URL and `DASHBOARD_API_KEY`. Both are stored only in that browser's
+`localStorage` — nothing is hardcoded, so the same static files work
+against local, staging, or production backends.
+
+**Deploy it:** `netlify.toml` at the repo root publishes `dashboard/` as a
+static site — connect this repo to Netlify and it deploys automatically,
+independent of the backend (which deploys via `render.yaml`/Render, or
+anywhere else that runs the `app/` package). Any static host works equally
+well (GitHub Pages, Vercel, S3, etc) since it's just static files.
+
+Since the API key lives in the browser and is sent with every request, treat
+it like any client-side secret — fine for a small internal team, but set
+`CORS_ORIGINS` on the backend to your dashboard's real domain before
+sharing the key beyond people you trust with write access.
